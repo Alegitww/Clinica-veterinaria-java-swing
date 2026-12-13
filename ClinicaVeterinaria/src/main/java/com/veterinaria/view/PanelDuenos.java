@@ -6,6 +6,7 @@ package com.veterinaria.view;
 
 import javax.swing.JButton;
 import javax.swing.JScrollPane;
+import javax.swing.JTable;
 import javax.swing.JTextField;
 
 /**
@@ -19,6 +20,26 @@ public class PanelDuenos extends javax.swing.JPanel {
      */
     public PanelDuenos() {
         initComponents();
+    }
+
+    public JButton getBtnEditar() {
+        return btnEditar;
+    }
+
+    public JButton getBtnEliminar() {
+        return btnEliminar;
+    }
+
+    public JButton getBtnNuevo() {
+        return btnNuevo;
+    }
+
+    public JTable getTblDuenos() {
+        return tblDuenos;
+    }
+
+    public JTextField getTxtBuscar() {
+        return txtBuscar;
     }
 
     
