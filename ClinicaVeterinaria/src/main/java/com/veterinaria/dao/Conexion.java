@@ -20,4 +20,16 @@ public class Conexion {
     public static Connection conectar() throws SQLException {
         return DriverManager.getConnection(URL, USER, PASS);
     }
+    
+    public static void cerrar(Connection conn) {
+        if (conn != null) {
+            try {
+                conn.close();
+            } catch (SQLException e) {
+                System.err.println("Error al cerrar la conexión: " + e.getMessage());
+            }
+        }
+    }
+    
 }
+
