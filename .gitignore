@@ -29,3 +29,5 @@ replay_pid*
 /nbbuild/
 /dist/
 /nbdist/
+# Maven
+/target/
