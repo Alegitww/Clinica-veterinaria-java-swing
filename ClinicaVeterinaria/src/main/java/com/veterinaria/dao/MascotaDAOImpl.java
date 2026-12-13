@@ -109,7 +109,7 @@ public class MascotaDAOImpl implements MascotaDao {
         ps.setInt(6, mascota.getDueno().getIdDueno());
     }
 
-    private Mascota mapear(ResultSet rs) throws SQLException {
+    static Mascota mapear(ResultSet rs) throws SQLException {
         Dueno dueno = new Dueno(
                 rs.getInt("id_dueno"),
                 rs.getString("rut"),
