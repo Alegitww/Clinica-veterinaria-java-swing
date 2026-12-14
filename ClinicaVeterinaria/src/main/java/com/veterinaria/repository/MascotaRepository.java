@@ -8,7 +8,6 @@ import com.veterinaria.dao.MascotaDao;
 import com.veterinaria.model.Mascota;
 import java.sql.SQLException;
 import java.util.List;
-import java.util.stream.Collectors;
 
 /**
  *
@@ -42,12 +41,4 @@ public class MascotaRepository {
         return dao.listarTodos();
     }
 
-    public List<Mascota> buscarPorTexto(String texto) throws SQLException {
-        String criterio = texto.toLowerCase();
-        return dao.listarTodos().stream()
-                .filter(m -> m.getNombre().toLowerCase().contains(criterio)
-                        || m.getEspecie().toLowerCase().contains(criterio)
-                        || m.getDueno().getNombre().toLowerCase().contains(criterio))
-                .collect(Collectors.toList());
-    }
 }
