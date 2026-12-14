@@ -40,7 +40,7 @@ public abstract class Mascota implements Cobrable {
     public void setNombre(String nombre) { this.nombre = nombre; }
 
     public double getPeso() { return peso; }
-    public void setPeso(double peso) {
+    public final void setPeso(double peso) {
         if (peso <= 0) {
             throw new IllegalArgumentException("El peso debe ser mayor a 0");
         }
