@@ -13,12 +13,12 @@ import javax.swing.JTextField;
  *
  * @author zeroc
  */
-public class getTblConsultas extends javax.swing.JPanel {
+public class PanelConsultas extends javax.swing.JPanel {
 
     /**
      * Creates new form PanelDuenos
      */
-    public getTblConsultas() {
+    public PanelConsultas() {
         initComponents();
     }
 
