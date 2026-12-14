@@ -8,7 +8,6 @@ import com.veterinaria.dao.DuenoDao;
 import com.veterinaria.model.Dueno;
 import java.sql.SQLException;
 import java.util.List;
-import java.util.stream.Collectors;
 
 /**
  *
@@ -42,11 +41,4 @@ public class DuenoRepository {
         return dao.listarTodos();
     }
 
-    public List<Dueno> buscarPorTexto(String texto) throws SQLException {
-        String criterio = texto.toLowerCase();
-        return dao.listarTodos().stream()
-                .filter(d -> d.getNombre().toLowerCase().contains(criterio)
-                        || d.getRut().toLowerCase().contains(criterio))
-                .collect(Collectors.toList());
-    }
 }
