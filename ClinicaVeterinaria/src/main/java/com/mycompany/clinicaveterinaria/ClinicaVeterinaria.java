@@ -3,17 +3,20 @@
  */
 package com.mycompany.clinicaveterinaria;
 
-import com.veterinaria.dao.ConsultaDAOImpl;
+import com.veterinaria.controller.DuenoController;
 import com.veterinaria.dao.DuenoDAOImpl;
-import com.veterinaria.dao.MascotaDAOImpl;
-import com.veterinaria.model.Consulta;
-import com.veterinaria.model.Dueno;
-import com.veterinaria.model.Mascota;
-import com.veterinaria.repository.ConsultaRepository;
 import com.veterinaria.repository.DuenoRepository;
+import com.veterinaria.view.PanelDuenos;
+import com.veterinaria.view.VentanaPrincipal;
+import javax.swing.SwingUtilities;
+import com.veterinaria.controller.MascotaController;
+import com.veterinaria.dao.MascotaDAOImpl;
 import com.veterinaria.repository.MascotaRepository;
-import java.sql.SQLException;
-import java.util.Map;
+import com.veterinaria.view.PanelMascotas;
+import com.veterinaria.controller.ConsultaController;
+import com.veterinaria.dao.ConsultaDAOImpl;
+import com.veterinaria.repository.ConsultaRepository;
+import com.veterinaria.view.PanelConsultas;
 
 /**
  *
@@ -22,20 +25,46 @@ import java.util.Map;
 public class ClinicaVeterinaria {
 
     public static void main(String[] args) {
-        ConsultaRepository repo = new ConsultaRepository(new ConsultaDAOImpl());
-    try {
-        System.out.println("Consultas:");
-        for (Consulta c : repo.listarTodos()) {
-            System.out.println(c.getFecha() + " | " + c.getMascota()
-                + " | " + c.getMotivo() + " | $" + c.getCostoTotal());
-        }
+        SwingUtilities.invokeLater(() -> {
+            VentanaPrincipal ventana = new VentanaPrincipal();
 
-        System.out.println("Recaudación por especie:");
-        for (Map.Entry<String, Double> e : repo.calcularRecaudacionPorEspecie().entrySet()) {
-            System.out.println(e.getKey() + ": $" + e.getValue());
-        }
-    } catch (SQLException e) {
-        System.err.println("Error: " + e.getMessage());
-    }
+            PanelDuenos panelDuenos = new PanelDuenos();
+            DuenoRepository repoDuenos = new DuenoRepository(new DuenoDAOImpl());
+            DuenoController ctrlDuenos = new DuenoController(panelDuenos, repoDuenos);
+            ctrlDuenos.iniciar();
+            ventana.getTabPrincipal().addTab("Dueños", panelDuenos);
+
+            PanelMascotas panelMascotas = new PanelMascotas();
+            MascotaRepository repoMascotas = new MascotaRepository(new MascotaDAOImpl());
+            MascotaController ctrlMascotas = new MascotaController(panelMascotas, repoMascotas, repoDuenos);
+            ctrlMascotas.iniciar();
+            ventana.getTabPrincipal().addTab("Mascotas", panelMascotas);
+
+            PanelConsultas panelConsultas = new PanelConsultas();
+            ConsultaRepository repoConsultas = new ConsultaRepository(new ConsultaDAOImpl());
+            ConsultaController ctrlConsultas = new ConsultaController(panelConsultas, repoConsultas, repoMascotas);
+            ctrlConsultas.iniciar();
+            ventana.getTabPrincipal().addTab("Consultas", panelConsultas);
+
+            ventana.getTabPrincipal().addChangeListener(e -> {
+                switch (ventana.getTabPrincipal().getSelectedIndex()) {
+                    case 0:
+                        ctrlDuenos.cargarTabla();
+                        break;
+                    case 1:
+                        ctrlMascotas.cargarTabla();
+                        break;
+                    case 2:
+                        ctrlConsultas.cargarTabla();
+                        break;
+                    default:
+                        break;
+                }
+            });
+
+            ventana.setSize(900, 600);
+            ventana.setLocationRelativeTo(null);
+            ventana.setVisible(true);
+        });
     }
 }
