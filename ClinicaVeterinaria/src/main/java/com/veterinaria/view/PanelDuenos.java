@@ -70,6 +70,7 @@ public class PanelDuenos extends javax.swing.JPanel {
         lblBuscar.setText("Buscar:");
         pnlBusqueda.add(lblBuscar);
 
+        txtBuscar.setColumns(20);
         txtBuscar.addActionListener(this::txtBuscarActionPerformed);
         pnlBusqueda.add(txtBuscar);
 
@@ -91,34 +92,13 @@ public class PanelDuenos extends javax.swing.JPanel {
         add(scrDuenos, java.awt.BorderLayout.CENTER);
 
         btnNuevo.setText("Nuevo");
+        pnlBotones.add(btnNuevo);
 
         btnEditar.setText("Editar");
+        pnlBotones.add(btnEditar);
 
         btnEliminar.setText("Eliminar");
-
-        javax.swing.GroupLayout pnlBotonesLayout = new javax.swing.GroupLayout(pnlBotones);
-        pnlBotones.setLayout(pnlBotonesLayout);
-        pnlBotonesLayout.setHorizontalGroup(
-            pnlBotonesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlBotonesLayout.createSequentialGroup()
-                .addGap(135, 135, 135)
-                .addComponent(btnNuevo)
-                .addGap(63, 63, 63)
-                .addComponent(btnEditar)
-                .addGap(81, 81, 81)
-                .addComponent(btnEliminar)
-                .addContainerGap(181, Short.MAX_VALUE))
-        );
-        pnlBotonesLayout.setVerticalGroup(
-            pnlBotonesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlBotonesLayout.createSequentialGroup()
-                .addGap(33, 33, 33)
-                .addGroup(pnlBotonesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnNuevo)
-                    .addComponent(btnEditar)
-                    .addComponent(btnEliminar))
-                .addContainerGap(44, Short.MAX_VALUE))
-        );
+        pnlBotones.add(btnEliminar);
 
         add(pnlBotones, java.awt.BorderLayout.PAGE_END);
     }// </editor-fold>//GEN-END:initComponents

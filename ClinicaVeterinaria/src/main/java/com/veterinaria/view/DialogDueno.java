@@ -23,6 +23,7 @@ public class DialogDueno extends javax.swing.JDialog {
         initComponents();
     }
 
+    
     public JButton getBtnCancelar() {
         return btnCancelar;
     }
