@@ -90,7 +90,7 @@ public class DialogMascota extends javax.swing.JDialog {
 
         lblPeso.setText("Peso(kg):");
 
-        cmbEspecie.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Perro", "Gato" }));
+        cmbEspecie.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "PERRO", "GATO" }));
 
         cmbTamano.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "PEQUENO", "MEDIANO", "GRANDE" }));
 
