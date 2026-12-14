@@ -4,6 +4,7 @@
  */
 package com.veterinaria.view;
 
+import com.veterinaria.model.Dueno;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
@@ -14,7 +15,7 @@ import javax.swing.JTextField;
  * @author zeroc
  */
 public class DialogMascota extends javax.swing.JDialog {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DialogMascota.class.getName());
 
     /**
@@ -37,7 +38,7 @@ public class DialogMascota extends javax.swing.JDialog {
         return chkIndoor;
     }
 
-    public JComboBox<String> getCmbDueno() {
+    public JComboBox<Dueno> getCmbDueno() {
         return cmbDueno;
     }
 
@@ -57,8 +58,6 @@ public class DialogMascota extends javax.swing.JDialog {
         return txtPeso;
     }
 
-    
-    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -220,7 +219,7 @@ public class DialogMascota extends javax.swing.JDialog {
     private javax.swing.JButton btnCancelar;
     private javax.swing.JButton btnGuardar;
     private javax.swing.JCheckBox chkIndoor;
-    private javax.swing.JComboBox<String> cmbDueno;
+    private javax.swing.JComboBox<com.veterinaria.model.Dueno> cmbDueno;
     private javax.swing.JComboBox<String> cmbEspecie;
     private javax.swing.JComboBox<String> cmbTamano;
     private javax.swing.JLabel lblDueno;
