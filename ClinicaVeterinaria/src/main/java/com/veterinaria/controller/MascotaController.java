@@ -19,7 +19,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
 import javax.swing.DefaultComboBoxModel;
-import javax.swing.JComboBox;
 import javax.swing.JOptionPane;
 import javax.swing.RowFilter;
 import javax.swing.SwingUtilities;
@@ -32,28 +31,7 @@ import javax.swing.table.TableRowSorter;
  *
  * @author zeroc
  */
-import com.veterinaria.model.Dueno;
-import com.veterinaria.model.Gato;
-import com.veterinaria.model.Mascota;
-import com.veterinaria.model.Perro;
-import com.veterinaria.repository.DuenoRepository;
-import com.veterinaria.repository.MascotaRepository;
-import com.veterinaria.view.DialogMascota;
-import com.veterinaria.view.PanelMascotas;
-import java.awt.Component;
-import java.awt.Frame;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.regex.Pattern;
-import javax.swing.DefaultComboBoxModel;
-import javax.swing.JOptionPane;
-import javax.swing.RowFilter;
-import javax.swing.SwingUtilities;
-import javax.swing.event.DocumentEvent;
-import javax.swing.event.DocumentListener;
-import javax.swing.table.DefaultTableModel;
-import javax.swing.table.TableRowSorter;
+
 
 public class MascotaController {
 
