@@ -59,6 +59,19 @@ public class ConsultaController {
         this.sorter = new TableRowSorter<>(modelo);
     }
 
+    private double calcularCosto(Mascota mascota) throws SQLException {
+        int cantidad = 0;
+        for (Mascota m : mascotaRepo.listarTodos()) {
+            if (m.getDueno().equals(mascota.getDueno())) {
+                cantidad++;
+            }
+        }
+        if (cantidad >= 2) {
+            return mascota.calcularCostoConsulta(10);
+        }
+        return mascota.calcularCostoConsulta();
+    }
+
     public void iniciar() {
         vista.getTblConsultas().setModel(modelo);
         vista.getTblConsultas().setRowSorter(sorter);
@@ -240,10 +253,11 @@ public class ConsultaController {
             Consulta consulta;
             if (existente == null) {
                 consulta = new Consulta(fecha, motivo, mascota);
+                consulta.setCostoTotal(calcularCosto(mascota));
             } else {
                 double costo = mascota.equals(existente.getMascota())
                         ? existente.getCostoTotal()
-                        : mascota.calcularCostoConsulta();
+                        : calcularCosto(mascota);
                 consulta = new Consulta(existente.getIdConsulta(), fecha, motivo, costo, mascota);
             }
 
