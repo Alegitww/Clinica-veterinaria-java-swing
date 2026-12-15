@@ -43,7 +43,9 @@ INSERT INTO duenos (rut, nombre, telefono) VALUES
 
 INSERT INTO mascotas (nombre, especie, peso, tamano, es_indoor, id_dueno) VALUES
 ('Luna', 'GATO', 4.2, NULL, TRUE, 1),
-('Rocky', 'PERRO', 8.0, 'PEQUENO', FALSE, 2);
+('Rocky', 'PERRO', 8.0, 'PEQUENO', FALSE, 2),
+('Oliver', 'PERRO', 15.0, 'MEDIANO', FALSE, 1);
 
 INSERT INTO consultas (fecha, motivo, costo_total, id_mascota) VALUES
-('2026-12-11', 'Revisión general', 22000, 2);
+('2026-12-11', 'Revisión general', 22000, 2),
+('2026-12-14', 'Consulta', 19800, 1);
