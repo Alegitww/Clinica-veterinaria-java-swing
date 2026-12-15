@@ -18,8 +18,8 @@ CREATE TABLE mascotas (
     nombre VARCHAR(60) NOT NULL,
     especie ENUM('PERRO','GATO') NOT NULL,
     peso DECIMAL(5,2) NOT NULL,
-    tamano ENUM('PEQUENO','MEDIANO','GRANDE') NULL,  -- solo Perro
-    es_indoor BOOLEAN NOT NULL DEFAULT FALSE,        -- solo Gato
+    tamano ENUM('PEQUENO','MEDIANO','GRANDE') NULL,  
+    es_indoor BOOLEAN NOT NULL DEFAULT FALSE,        
     id_dueno INT NOT NULL,
     CONSTRAINT fk_mascota_dueno
         FOREIGN KEY (id_dueno) REFERENCES duenos(id_dueno)
@@ -42,10 +42,8 @@ INSERT INTO duenos (rut, nombre, telefono) VALUES
 ('19.874.120-K', 'Matías Soto', '+56992345678');
 
 INSERT INTO mascotas (nombre, especie, peso, tamano, es_indoor, id_dueno) VALUES
-('Max', 'PERRO', 24.5, 'GRANDE', FALSE, 1),
 ('Luna', 'GATO', 4.2, NULL, TRUE, 1),
 ('Rocky', 'PERRO', 8.0, 'PEQUENO', FALSE, 2);
 
 INSERT INTO consultas (fecha, motivo, costo_total, id_mascota) VALUES
-('2026-12-10', 'Control anual y vacunas', 32000, 1),
 ('2026-12-11', 'Revisión general', 22000, 2);
